@@ -1,0 +1,50 @@
+[
+    {
+        "id": 1,
+        "nombre": "Anillo Aurora",
+        "precio": 100.0,
+        "categoria": "Anillo",
+        "imagen": "an.jpeg",
+        "stock": 10
+    },
+    {
+        "id": 2,
+        "nombre": "Aretes Rose",
+        "precio": 85.0,
+        "categoria": "Aretes",
+        "imagen": "are.jpeg",
+        "stock": 15
+    },
+    {
+        "id": 3,
+        "nombre": "Dije Corazón",
+        "precio": 65.0,
+        "categoria": "Dijes",
+        "imagen": "dije.jpeg",
+        "stock": 8
+    },
+    {
+        "id": 4,
+        "nombre": "Tobillera Elegante",
+        "precio": 75.0,
+        "categoria": "Tobilleras",
+        "imagen": "tobillera.jpeg",
+        "stock": 12
+    },
+    {
+        "id": 5,
+        "nombre": "anillo perla",
+        "precio": 20.0,
+        "categoria": "Anillo",
+        "imagen": "ae3750264419ac358384c6419b764595_ffd6aff5.jpg",
+        "stock": 20
+    },
+    {
+        "id": 6,
+        "nombre": "aa",
+        "precio": 32.0,
+        "categoria": "Anillo",
+        "imagen": "anillo_b2a934a9.jpeg",
+        "stock": 12
+    }
+]

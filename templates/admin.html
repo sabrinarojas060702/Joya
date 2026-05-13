@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mooney - Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js">
+    </script>
+    <link rel="stylesheet" href="{{ url_for('servir_estilos', filename='style_admin.css') }}">
+    <link rel="icon" type="image/png" href="../img/j.png">
+</head>
+<body>
+    <div class="app-container">
+        <!-- ==================== SIDEBAR OVERLAY ==================== -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- ==================== SIDEBAR ==================== -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-icon">
+                    <!-- Logo cuando el sidebar está expandido -->
+                    <div class="logo-full">
+                        <img src="{{ url_for('servir_img', filename='Captura de pantalla 2026-05-12 115617.png') }}" alt="Logo Joya" class="logo-expanded-img">
+                    </div>
+                    <!-- Logo cuando el sidebar está colapsado -->
+                    <div class="logo-collapsed">
+                        <img src="{{ url_for('servir_img', filename='j.png') }}" alt="J" class="logo-small-img">
+                    </div>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Colapsar/Expandir menú">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="{{ url_for('admin') }}" class="active" id="link-todos">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M240-200h120v-240h240v240h120v-360L480-740 240-560v360Zm-80 80v-480l320-240 320 240v480H520v-240h-80v240H160Zm320-350Z"/></svg> Inicio
+                </a>
+                <a href="{{ url_for('admin', categoria='Anillo') }}" id="link-anillo">
+                    <i class="fa-solid fa-gem"></i> Anillo
+                </a>
+                 <a href="{{ url_for('admin', categoria='Aretes') }}" id="link-aretes">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#FFFFFF"><path d="m480-120-58-52q-101-91-167-157T150-447.5Q111-500 95.5-544T80-634q0-94 63-157t157-63q52 0 99 22t81 62q34-40 81-62t99-22q94 0 157 63t63 157q0 46-15.5 90T810-447.5Q771-395 705-329T538-172l-58 52Zm0-108q96-86 158-147.5t98-107q36-45.5 50-81t14-70.5q0-60-40-100t-100-40q-47 0-87 26.5T518-680h-76q-15-41-55-67.5T300-774q-60 0-100 40t-40 100q0 35 14 70.5t50 81q36 45.5 98 107T480-228Zm0-273Z"/></svg> Aretes
+                </a>
+               
+                <a href="{{ url_for('admin', categoria='Dijes') }}" id="link-dijes">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#FFFFFF"><path d="m354-287 126-76 126 77-33-144 111-96-146-13-58-136-58 135-146 13 111 97-33 143ZM233-120l65-281L80-590l288-25 112-265 112 265 288 25-218 189 65 281-247-149-247 149Zm247-350Z"/></svg> Dijes
+                </a>
+                <a href="{{ url_for('admin', categoria='Tobilleras') }}" id="link-tobilleras">
+                 <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#FFFFFF"><path d="m606-286-33-144 111-96-146-13-58-136v312l126 77ZM233-120l65-281L80-590l288-25 112-265 112 265 288 25-218 189 65 281-247-149-247 149Z"/></svg> Tobilleras
+                </a>
+                 <a href="{{ url_for('admin', categoria='Gargantilla') }}" id="link-gargantilla">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#FFFFFF"><path d="M115-395q-35-35-35-85t35-85q35-35 85-35t85 35q35 35 35 85t-35 85q-35 35-85 35t-85-35Zm113.5-56.5Q240-463 240-480t-11.5-28.5Q217-520 200-520t-28.5 11.5Q160-497 160-480t11.5 28.5Q183-440 200-440t28.5-11.5ZM395-395q-35-35-35-85t35-85q35-35 85-35t85 35q35 35 35 85t-35 85q-35 35-85 35t-85-35Zm113.5-56.5Q520-463 520-480t-11.5-28.5Q497-520 480-520t-28.5 11.5Q440-497 440-480t11.5 28.5Q463-440 480-440t28.5-11.5ZM675-395q-35-35-35-85t35-85q35-35 85-35t85 35q35 35 35 85t-35 85q-35 35-85 35t-85-35Z"/></svg> Gargantilla
+                </a>
+                 <a href="{{ url_for('admin', categoria='Esclavas') }}" id="link-esclavas">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#FFFFFF"><path d="M760-600v-160H600v-80h240v240h-80ZM120-120v-240h80v160h160v80H120Zm0-320v-80h80v80h-80Zm0-160v-80h80v80h-80Zm0-160v-80h80v80h-80Zm160 0v-80h80v80h-80Zm160 640v-80h80v80h-80Zm0-640v-80h80v80h-80Zm160 640v-80h80v80h-80Zm160 0v-80h80v80h-80Zm0-160v-80h80v80h-80Zm0-160v-80h80v80h-80Z"/></svg> Esclavas
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                
+                <div class="user-info-sm">
+                    <span class="user-name-sm">Jonas Kanwald</span>
+                    <span class="user-role-sm">Premium User</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ==================== MAIN CONTENT ==================== -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <div class="top-bar-left">
+                    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <span class="greeting">¡Hola, <span>Admin</span>! </span>
+                </div>
+                
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <!-- Top Row: Balance Card + Exchange Rates -->
+                <div class="top-row">
+                    
+
+                   
+                </div>
+
+                <!-- Middle Row: Gestión de Productos -->
+                <div class="middle-row">
+                    <!-- Formulario para agregar producto -->
+                    <div class="transactions-card">
+                        <div class="card-header">
+                            <div>
+                                <span class="card-title">Agregar Nuevo Producto</span>
+                            </div>
+                        </div>
+                        <div class="transaction-list">
+                            <form method="POST" action="{{ url_for('agregar_producto') }}" class="product-form" enctype="multipart/form-data">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="nombre">Nombre del Producto</label>
+                                        <input type="text" id="nombre" name="nombre" required placeholder="Ej: Anillo Aurora">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="precio">Precio ($)</label>
+                                        <input type="number" step="0.01" id="precio" name="precio" required placeholder="Ej: 100.00">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="categoria">Categoría</label>
+                                        <select id="categoria" name="categoria" required>
+                                            <option value="">Seleccionar categoría</option>
+                                            <option value="Anillo">Anillo</option>
+                                            <option value="Aretes">Aretes</option>
+                                            <option value="Dijes">Dijes</option>
+                                            <option value="Tobilleras">Tobilleras</option>
+                                            <option value="Gargantilla">Gargantilla</option>
+                                            <option value="Esclavas">Esclavas</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="imagen">Imagen del Producto</label>
+                                        <div class="file-upload-container">
+                                            <div class="file-drop-area" id="fileDropArea">
+                                                <span class="file-msg">
+                                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                                    Arrastra y suelta la imagen aquí o haz clic para seleccionar
+                                                </span>
+                                                <input type="file" id="imagen" name="imagen" accept="image/*" required class="file-input">
+                                            </div>
+                                            <div class="file-preview" id="filePreview">
+                                                <!-- Vista previa de la imagen aparecerá aquí -->
+                                            </div>
+                                            <small class="form-help">Formatos aceptados: JPG, PNG, JPEG, GIF. Tamaño máximo: 5MB</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="stock">Stock disponible</label>
+                                        <input type="number" id="stock" name="stock" required placeholder="Ej: 10">
+                                    </div>
+                                    <div class="form-group">
+                                        <button type="submit" class="btn-submit">
+                                            <i class="fa-solid fa-plus"></i> Agregar Producto
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Lista de Productos -->
+                    <div class="annual-report-card">
+                        <div class="report-icon-wrap">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#7F5E49"><path d="m480-120-58-52q-101-91-167-157T150-447.5Q111-500 95.5-544T80-634q0-94 63-157t157-63q52 0 99 22t81 62q34-40 81-62t99-22q94 0 157 63t63 157q0 46-15.5 90T810-447.5Q771-395 705-329T538-172l-58 52Zm0-108q96-86 158-147.5t98-107q36-45.5 50-81t14-70.5q0-60-40-100t-100-40q-47 0-87 26.5T518-680h-76q-15-41-55-67.5T300-774q-60 0-100 40t-40 100q0 35 14 70.5t50 81q36 45.5 98 107T480-228Zm0-273Z"/></svg>
+                        </div>
+                        <h3 class="report-title">
+                            {% if categoria_actual %}
+                                {{ categoria_actual }}
+                            {% else %}
+                                Inventario Actual
+                            {% endif %}
+                        </h3>
+                        <p class="report-desc">
+                            {% if categoria_actual %}
+                                {{ productos|length }} productos en {{ categoria_actual }}
+                            {% else %}
+                                {{ productos|length }} productos en stock
+                            {% endif %}
+                        </p>
+                        <div class="product-summary">
+                            <div class="summary-item">
+                                <span class="summary-label">Total Valor: </span>
+                                <span class="summary-value">${{ productos|sum(attribute='precio') * productos|sum(attribute='stock') }}</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Total Stock:</span>
+                                <span class="summary-value">{{ productos|sum(attribute='stock') }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Row: Tabla de Productos -->
+                <div class="bottom-row">
+                    <!-- Tabla de Productos -->
+                    <div class="history-card" style="grid-column: span 2;">
+                        <div class="card-header">
+                            <span class="card-title">
+                                {% if categoria_actual %}
+                                    Productos en {{ categoria_actual }}
+                                {% else %}
+                                    Productos en Inventario
+                                {% endif %}
+                            </span>
+                            <span style="font-size:0.75rem;color:#94a3b8;">{{ productos|length }} productos</span>
+                        </div>
+                        <div class="table-container">
+                            <table class="products-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nombre</th>
+                                        <th>Categoría</th>
+                                        <th>Precio</th>
+                                        <th>Stock</th>
+                                        <th>Imagen</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for producto in productos %}
+                                    <tr>
+                                        <td>{{ producto.id }}</td>
+                                        <td>{{ producto.nombre }}</td>
+                                        <td><span class="category-badge">{{ producto.categoria }}</span></td>
+                                        <td>${{ producto.precio }}</td>
+                                        <td>{{ producto.stock }}</td>
+                                        <td>
+                                            <div class="product-thumbnail">
+                                                <img src="{{ url_for('servir_img', filename=producto.imagen) }}" alt="{{ producto.nombre }}" onerror="this.src='{{ url_for('servir_img', filename='Gemini_Generated_Image_suwez2suwez2suwe.png') }}'">
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <a href="{{ url_for('eliminar_producto', id=producto.id) }}" class="btn-delete" onclick="return confirm('¿Estás seguro de eliminar este producto?')">
+                                                <i class="fa-solid fa-trash"></i> Eliminar
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+               
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // ==================== SIDEBAR TOGGLE ====================
+            const menuToggle = document.getElementById('menuToggle');
+            const sidebar = document.getElementById('sidebar');
+            const sidebarOverlay = document.getElementById('sidebarOverlay');
+            const sidebarToggle = document.getElementById('sidebarToggle');
+
+            function openSidebar() {
+                sidebar.classList.add('open');
+                sidebarOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeSidebar() {
+                sidebar.classList.remove('open');
+                sidebarOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            menuToggle.addEventListener('click', function(e) {
+                e.stopPropagation();
+                if (sidebar.classList.contains('open')) {
+                    closeSidebar();
+                } else {
+                    openSidebar();
+                }
+            });
+
+            sidebarOverlay.addEventListener('click', closeSidebar);
+
+            // Close sidebar on window resize if desktop
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 768) {
+                    closeSidebar();
+                }
+            });
+
+            // ==================== SIDEBAR COLLAPSE/EXPAND ====================
+            if (sidebarToggle) {
+                sidebarToggle.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    sidebar.classList.toggle('collapsed');
+                    
+                    // Save state to localStorage
+                    if (sidebar.classList.contains('collapsed')) {
+                        localStorage.setItem('sidebarCollapsed', 'true');
+                    } else {
+                        localStorage.setItem('sidebarCollapsed', 'false');
+                    }
+                });
+
+                // Load saved state from localStorage
+                const savedState = localStorage.getItem('sidebarCollapsed');
+                if (savedState === 'true') {
+                    sidebar.classList.add('collapsed');
+                }
+            }
+
+            // ==================== MANEJO DE CATEGORÍAS ACTIVAS ====================
+            // Determinar categoría actual basada en la URL
+            function getCurrentCategory() {
+                const urlParams = new URLSearchParams(window.location.search);
+                return urlParams.get('categoria') || '';
+            }
+            
+            // Actualizar estado activo de los enlaces
+            function updateActiveCategory() {
+                const currentCategory = getCurrentCategory();
+                const sidebarNavLinks = sidebar.querySelectorAll('.sidebar-nav a');
+                
+                // Remover clase active de todos los enlaces
+                sidebarNavLinks.forEach(link => link.classList.remove('active'));
+                
+                // Determinar qué enlace debe estar activo
+                if (!currentCategory) {
+                    // Si no hay categoría, activar "Inicio"
+                    document.getElementById('link-todos').classList.add('active');
+                } else {
+                    // Activar la categoría correspondiente
+                    const linkId = 'link-' + currentCategory.toLowerCase();
+                    const activeLink = document.getElementById(linkId);
+                    if (activeLink) {
+                        activeLink.classList.add('active');
+                    }
+                }
+            }
+            
+            // Llamar a la función al cargar la página
+            updateActiveCategory();
+            
+            // Close sidebar when clicking a nav link on mobile
+            const sidebarNavLinks = sidebar.querySelectorAll('.sidebar-nav a');
+            sidebarNavLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    if (window.innerWidth <= 768) {
+                        // Small delay for visual feedback
+                        setTimeout(closeSidebar, 150);
+                    }
+                    // Update active state
+                    sidebarNavLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // ==================== EXCHANGE RATE CHART ====================
+            const exchangeCtx = document.getElementById('exchangeChart');
+            if (exchangeCtx) {
+                new Chart(exchangeCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT'],
+                        datasets: [{
+                            label: 'USD/IDR',
+                            data: [14.5, 14.2, 13.9, 13.6, 13.3, 12.9, 12.5],
+                            borderColor: '#7c3aed',
+                            backgroundColor: function(context) {
+                                const chart = context.chart;
+                                const { ctx, chartArea } = chart;
+                                if (!chartArea) return 'rgba(124,58,237,0.1)';
+                                const gradient = ctx.createLinearGradient(0, chartArea
+                                    .top, 0, chartArea.bottom);
+                                gradient.addColorStop(0, 'rgba(124,58,237,0.25)');
+                                gradient.addColorStop(1, 'rgba(124,58,237,0.01)');
+                                return gradient;
+                            },
+                            fill: true,
+                            tension: 0.4,
+                            borderWidth: 2.5,
+                            pointBackgroundColor: '#7c3aed',
+                            pointBorderColor: '#fff',
+                            pointBorderWidth: 2,
+                            pointRadius: 5,
+                            pointHoverRadius: 7,
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false,
+                            },
+                            tooltip: {
+                                backgroundColor: '#1e293b',
+                                titleFont: { weight: '600' },
+                                bodyFont: { size: 13 },
+                                padding: 12,
+                                cornerRadius: 8,
+                                displayColors: false,
+                                callbacks: {
+                                    label: function(context) {
+                                        return 'USD/IDR: ' + context.parsed.y.toFixed(2) +
+                                            'K';
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                grid: {
+                                    display: false,
+                                },
+                                ticks: {
+                                    font: { size: 11, weight: '500' },
+                                    color: '#94a3b8',
+                                },
+                                border: {
+                                    display: false,
+                                }
+                            },
+                            y: {
+                                min: 11.5,
+                                max: 15,
+                                grid: {
+                                    color: '#f1f5f9',
+                                    drawBorder: false,
+                                },
+                                ticks: {
+                                    font: { size: 10 },
+                                    color: '#94a3b8',
+                                    stepSize: 0.5,
+                                    callback: function(value) {
+                                        return value + 'K';
+                                    }
+                                },
+                                border: {
+                                    display: false,
+                                }
+                            }
+                        },
+                        interaction: {
+                            intersect: false,
+                            mode: 'index',
+                        },
+                    }
+                });
+            }
+
+            // ==================== HISTORY CHART ====================
+            const historyCtx = document.getElementById('historyChart');
+            if (historyCtx) {
+                new Chart(historyCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+                        datasets: [{
+                            label: 'Gastos',
+                            data: [3000, 2500, 1500, 800],
+                            backgroundColor: [
+                                'rgba(124,58,237,0.85)',
+                                'rgba(124,58,237,0.65)',
+                                'rgba(124,58,237,0.45)',
+                                'rgba(124,58,237,0.25)',
+                            ],
+                            borderColor: [
+                                '#7c3aed',
+                                '#7c3aed',
+                                '#7c3aed',
+                                '#7c3aed',
+                            ],
+                            borderWidth: 0,
+                            borderRadius: 8,
+                            borderSkipped: false,
+                            barPercentage: 0.6,
+                            categoryPercentage: 0.7,
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false,
+                            },
+                            tooltip: {
+                                backgroundColor: '#1e293b',
+                                padding: 12,
+                                cornerRadius: 8,
+                                displayColors: false,
+                                callbacks: {
+                                    label: function(context) {
+                                        return '$' + context.parsed.y.toLocaleString();
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                grid: {
+                                    display: false,
+                                },
+                                ticks: {
+                                    font: { size: 11, weight: '500' },
+                                    color: '#94a3b8',
+                                },
+                                border: {
+                                    display: false,
+                                }
+                            },
+                            y: {
+                                min: 0,
+                                max: 3500,
+                                grid: {
+                                    color: '#f1f5f9',
+                                    drawBorder: false,
+                                },
+                                ticks: {
+                                    font: { size: 10 },
+                                    color: '#94a3b8',
+                                    stepSize: 500,
+                                    callback: function(value) {
+                                        return '$' + (value / 1000).toFixed(1) + 'K';
+                                    }
+                                },
+                                border: {
+                                    display: false,
+                                }
+                            }
+                        },
+                        interaction: {
+                            intersect: false,
+                            mode: 'index',
+                        },
+                    }
+                });
+            }
+
+            // ==================== ACTION BUTTONS CLICK EFFECT ====================
+            const actionButtons = document.querySelectorAll('.action-btn');
+            actionButtons.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    // Ripple effect
+                    const ripple = document.createElement('span');
+                    ripple.style.cssText = `
+                            position: absolute;
+                            border-radius: 50%;
+                            background: rgba(124,58,237,0.2);
+                            width: 60px;
+                            height: 60px;
+                            left: 50%;
+                            top: 50%;
+                            transform: translate(-50%, -50%) scale(0);
+                            animation: rippleEffect 0.6s ease-out;
+                            pointer-events: none;
+                        `;
+                    this.style.position = 'relative';
+                    this.style.overflow = 'hidden';
+                    this.appendChild(ripple);
+                    setTimeout(() => ripple.remove(), 600);
+                });
+            });
+
+            // Add ripple keyframes dynamically
+            const rippleStyle = document.createElement('style');
+            rippleStyle.textContent = `
+                    @keyframes rippleEffect {
+                        to {
+                            transform: translate(-50%, -50%) scale(2.5);
+                            opacity: 0;
+                        }
+                    }
+                `;
+            document.head.appendChild(rippleStyle);
+
+            // ==================== DOWNLOAD BUTTON ====================
+            const downloadBtn = document.querySelector('.download-btn');
+            if (downloadBtn) {
+                downloadBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const originalHTML = this.innerHTML;
+                    this.innerHTML = '<i class="fa-solid fa-check"></i> Downloaded!';
+                    this.style.background = '#10b981';
+                    this.style.boxShadow = '0 4px 14px rgba(16,185,129,0.4)';
+                    setTimeout(() => {
+                        this.innerHTML = originalHTML;
+                        this.style.background = '';
+                        this.style.boxShadow = '';
+                    }, 2000);
+                });
+            }
+
+            console.log('✅ Mooney Dashboard cargado correctamente');
+            console.log('📊 Charts inicializados');
+            console.log('📱 Responsive listo (Flexbox)');
+            console.log('👤 Usuario: Jonas Kanwald');
+            console.log('💰 Balance: $53,250');
+        });
+    </script>
+</body>
+</html>

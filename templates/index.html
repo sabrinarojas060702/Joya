@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joya</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Parisienne&family=Crimson+Pro:ital,wght@0,200..900;1,200..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('servir_estilos', filename='style.css') }}">
+     <link rel="icon" type="image/png" href="../img/j.png">
+</head>
+
+<body>
+
+    <!-- HERO SECTION -->
+    <header class="hero" id="home">
+        <nav class="navbar">
+            <h3 class="cursive-title">Joya</h3>
+            <div class="menu-icon">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <div class="contenido_elementos">
+                <div class="nav-item-dropdown">
+                    <a href="#catalogo">Anillos <i class="fa-solid fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="#">Anillo 1</a>
+                        <a href="#">Anillo 2</a>
+                        <a href="#">Anillo 3</a>
+                    </div>
+                </div>
+                <div class="nav-item-dropdown">
+                    <a href="#catalogo">Pulseras <i class="fa-solid fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="#">Pulsera 1</a>
+                        <a href="#">Pulsera 2</a>
+                        <a href="#">Pulsera 3</a>
+                    </div>
+                </div>
+                <div class="nav-item-dropdown">
+                    <a href="#catalogo">Aretes <i class="fa-solid fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="#">Arete 1</a>
+                        <a href="#">Arete 2</a>
+                        <a href="#">Arete 3</a>
+                    </div>
+                </div>
+                <div class="nav-item-dropdown">
+                    <a href="#catalogo">Tobilleras <i class="fa-solid fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="#">Tobillera 1</a>
+                        <a href="#">Tobillera 2</a>
+                        <a href="#">Tobillera 3</a>
+                    </div>
+                </div>
+                <div class="nav-item-dropdown">
+                    <a href="#catalogo">Dijes <i class="fa-solid fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="#">Dije 1</a>
+                        <a href="#">Dije 2</a>
+                        <a href="#">Dije 3</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-link">
+                <a href="#contact">Contactanos</a>
+            </div>
+        </nav>
+
+        <div class="hero-content reveal reveal-up">
+            <h1 class="cursive-title">Llena tu estilo a donde quieras</h1>
+            <p class="subtitle">Y cuando quieras</p>
+            <a href="#catalogo" class="btn-primary">Ver catalogo</a>
+        </div>
+
+        <!-- Floating product card - Left -->
+        {% if productos|length > 0 %}
+        <div class="hero-float-card hero-float-card--left reveal reveal-left">
+            <div class="hero-card-img">
+                <img src="{{ url_for('servir_img', filename=productos[0].imagen) }}" alt="{{ productos[0].nombre }}">
+            </div>
+            <div class="hero-card-info">
+                <h4>{{ productos[0].nombre }}</h4>
+                <p>Una pieza de fé acabado único en diseño metálico brillante.</p>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Floating product card - Right -->
+        {% if productos|length > 1 %}
+        <div class="hero-float-card hero-float-card--right reveal reveal-right">
+            <div class="hero-card-img">
+                <img src="{{ url_for('servir_img', filename=productos[1].imagen) }}" alt="{{ productos[1].nombre }}">
+            </div>
+            <div class="hero-card-info">
+                <h4>{{ productos[1].nombre }}</h4>
+                <p>Una pieza de fé acabado único en diseño metálico brillante.</p>
+            </div>
+        </div>
+        {% endif %}
+    </header>
+
+    <!-- FEATURES / BENEFITS SECTION -->
+    <section class="features reveal" id="features">
+        <div class="features-grid">
+            <div class="feature-item reveal reveal-up">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+                <h3>Plata 925 auténtica</h3>
+                <p>Calidad que perdura.</p>
+            </div>
+            <div class="feature-item reveal reveal-up">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-truck-fast"></i>
+                </div>
+                <h3>Envíos a toda Venezuela</h3>
+                <p>Envío gratis a partir de 50$</p>
+            </div>
+            <div class="feature-item reveal reveal-up">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-gem"></i>
+                </div>
+                <h3>Diseños con significado</h3>
+                <p>Piezas que acompañan momentos.</p>
+            </div>
+            <div class="feature-item reveal reveal-up">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3>Cambios o devoluciones</h3>
+                <p>Compra con tranquilidad.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about" id="about">
+        <!-- Background decorative shape -->
+        <div class="bg-shape"></div>
+
+        <div class="about-container">
+            <div class="about-image reveal reveal-left">
+                <img src="{{ url_for('servir_img', filename='primero.jpeg') }}" alt="Joyería">
+            </div>
+            <div class="about-text reveal reveal-right">
+                <h2 class="cursive-title dark-text">Sobre Nosotros</h2>
+                <p>Lorem ipsum es un texto de relleno estándar utilizado en diseño gráfico, editorial y web para
+                    previsualizar maquetas y tipografías antes de insertar el contenido definitivo previsualizar
+                    maquetas y tipografías antes de insertar el contenido definitivo.</p>
+                <div class="contenedor">
+                    <div class="location-card">
+                        <div class="icon-wrapper">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                                fill="#e3e3e3">
+                                <path
+                                    d="m480-120-58-52q-101-91-167-157T150-447.5Q111-500 95.5-544T80-634q0-94 63-157t157-63q52 0 99 22t81 62q34-40 81-62t99-22q94 0 157 63t63 157q0 46-15.5 90T810-447.5Q771-395 705-329T538-172l-58 52Zm0-108q96-86 158-147.5t98-107q36-45.5 50-81t14-70.5q0-60-40-100t-100-40q-47 0-87 26.5T518-680h-76q-15-41-55-67.5T300-774q-60 0-100 40t-40 100q0 35 14 70.5t50 81q36 45.5 98 107T480-228Zm0-273Z" />
+                            </svg>
+                        </div>
+                        <div class="location-info">
+                            <h3>Oro</h3>
+                            <p>ipsum es un texto de relleno estándar utilizado en diseño gráfico</p>
+                        </div>
+                    </div>
+
+                    <div class="location-card">
+                        <div class="icon-wrapper">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                                fill="#e3e3e3">
+                                <path
+                                    d="m354-287 126-76 126 77-33-144 111-96-146-13-58-136-58 135-146 13 111 97-33 143ZM233-120l65-281L80-590l288-25 112-265 112 265 288 25-218 189 65 281-247-149-247 149Zm247-350Z" />
+                            </svg>
+                        </div>
+                        <div class="location-info">
+                            <h3>Plata</h3>
+                            <p>ipsum es un texto de relleno estándar utilizado en diseño gráfico</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="services reveal" id="services">
+        <!-- Laurel decorative background -->
+        <div class="laurel-container">
+            <svg class="laurel-svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMax meet">
+                <path class="laurel-stem" d="M400,600 C350,500 380,400 300,300 C250,230 280,100 200,0" />
+                <g class="laurel-leaves">
+                    <path class="laurel-leaf" d="M385,570 Q395,555 380,545 Q370,560 385,570 Z" />
+                    <path class="laurel-leaf" d="M360,510 Q370,495 355,485 Q345,500 360,510 Z" />
+                    <path class="laurel-leaf" d="M335,450 Q345,435 330,425 Q320,440 335,450 Z" />
+                    <path class="laurel-leaf" d="M310,390 Q320,375 305,365 Q295,380 310,390 Z" />
+                    <path class="laurel-leaf" d="M285,330 Q295,315 280,305 Q270,320 285,330 Z" />
+                    <path class="laurel-leaf" d="M260,270 Q270,255 255,245 Q245,260 260,270 Z" />
+                    <path class="laurel-leaf" d="M375,540 Q365,555 380,565 Q390,550 375,540 Z" />
+                    <path class="laurel-leaf" d="M350,480 Q340,495 355,505 Q365,490 350,480 Z" />
+                    <path class="laurel-leaf" d="M325,420 Q315,435 330,445 Q340,430 325,420 Z" />
+                    <path class="laurel-leaf" d="M300,360 Q290,375 305,385 Q315,370 300,360 Z" />
+                    <path class="laurel-leaf" d="M275,300 Q265,315 280,325 Q290,310 275,300 Z" />
+                    <path class="laurel-leaf" d="M250,240 Q240,255 255,265 Q265,250 250,240 Z" />
+                    <path class="laurel-leaf" d="M210,10 Q200,30 215,40 Q225,20 210,10 Z" />
+                    <path class="laurel-leaf" d="M190,0 Q180,20 195,30 Q205,10 190,0 Z" />
+                </g>
+            </svg>
+        </div>
+
+        <div class="services-header">
+            <h2 class="cursive-title">Nuestros Servicios</h2>
+            <p>Elije tu prenda ideal con la mejor calidad</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-item">
+                <div class="service-img-wrapper">
+                    <img src="{{ url_for('servir_img', filename='anillo.jpeg') }}" alt="Servicio 1">
+                </div>
+                <p>Anillos</p>
+            </div>
+            <div class="service-item">
+                <div class="service-img-wrapper">
+                    <img src="{{ url_for('servir_img', filename='arete.jpeg') }}" alt="Servicio 2">
+                </div>
+                <p>Aretes</p>
+            </div>
+            <div class="service-item">
+                <div class="service-img-wrapper">
+                    <img src="{{ url_for('servir_img', filename='dije.jpeg') }}" alt="Servicio 3">
+                </div>
+                <p>Dijes</p>
+            </div>
+            <div class="service-item">
+                <div class="service-img-wrapper">
+                    <img src="{{ url_for('servir_img', filename='tobillera.jpeg') }}" alt="Servicio 4">
+                </div>
+                <p>Tobilleras</p>
+            </div>
+            <div class="service-item">
+                <div class="service-img-wrapper">
+                    <img src="{{ url_for('servir_img', filename='gargantilla.jpeg') }}" alt="Servicio 5">
+                </div>
+                <p>Gargantillas</p>
+            </div>
+            <div class="service-item">
+                <div class="service-img-wrapper">
+                    <img src="{{ url_for('servir_img', filename='esclava.jpeg') }}" alt="Servicio 6">
+                </div>
+                <p>Esclavas</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- UBICACION SECTION -->
+    <section class="ubicacion reveal" id="ubicacion">
+        <!-- Background decorative shape -->
+        <div class="ubicacion-bg-shape"></div>
+
+        <div class="ubicacion-container">
+            <div class="ubicacion-text reveal reveal-left">
+                <h2 class="cursive-title dark-text">Ubicación</h2>
+                <p>Lorem ipsum es un texto de relleno estándar utilizado en diseño gráfico, editorial y web para
+                    previsualizar maquetas y tipografías antes de insertar el contenido definitivo.</p>
+                <div class="ubicacion-map">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3963.952764030658!2d-73.63538!3d4.6097!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f99a7de3a2663%3A0xf5e2f5e85f51e7!2sBogot%C3%A1%2C%20Colombia!5e0!3m2!1ses!2s!4v1699999999999"
+                        width="100%" height="250" style="border:0; border-radius: 12px;" allowfullscreen=""
+                        loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+            <div class="ubicacion-image reveal reveal-right">
+                <img src="{{ url_for('servir_img', filename='Joyas Bañadas en Oro.jpeg') }}" alt="Ubicación">
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS SECTION -->
+    <section class="products reveal" id="catalogo">
+        <!-- Top decorative shape -->
+        <div class="bg-shape-products"></div>
+
+        <div class="products-header reveal reveal-up">
+            <h2 class="cursive-title dark-text">Nuestros Productos</h2>
+        </div>
+
+        <div class="filter-bar-container reveal reveal-up">
+            <div class="filter-bar">
+                <div class="filter-item" data-categoria="todos">
+                    <div style="background-image: url({{ url_for('servir_img', filename='anillo.png') }});" class="filter-dot active"></div>
+                    <span>Todos</span>
+                </div>
+                <div class="filter-item" data-categoria="Anillo">
+                    <div style="background-image: url({{ url_for('servir_img', filename='anillo.png') }});" class="filter-dot"></div>
+                    <span>Anillos</span>
+                </div>
+                <div class="filter-item" data-categoria="Aretes">
+                    <div style="background-image: url({{ url_for('servir_img', filename='aretes.png') }});" class="filter-dot"></div>
+                    <span>Aretes</span>
+                </div>
+                <div class="filter-item" data-categoria="Dijes">
+                    <div style="background-image: url({{ url_for('servir_img', filename='set.png') }});" class="filter-dot"></div>
+                    <span>Dijes</span>
+                </div>
+                <div class="filter-item" data-categoria="Tobilleras">
+                    <div style="background-image: url({{ url_for('servir_img', filename='tobillera.png') }});" class="filter-dot"></div>
+                    <span>Tobilleras</span>
+                </div>
+                <div class="filter-item" data-categoria="Gargantilla">
+                    <div style="background-image: url({{ url_for('servir_img', filename='pulsera.png') }});" class="filter-dot"></div>
+                    <span>Gargantillas</span>
+                </div>
+                <div class="filter-item" data-categoria="Esclavas">
+                    <div style="background-image: url({{ url_for('servir_img', filename='pulsera.png') }});" class="filter-dot"></div>
+                    <span>Esclavas</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="products-grid">
+            {% for producto in productos %}
+            <div class="product-card reveal reveal-up" data-categoria="{{ producto.categoria }}">
+                <div style="background-image: url({{ url_for('servir_img', filename=producto.imagen) }});" class="product-img-placeholder">
+                </div>
+                <div class="product-info">
+                    <h3>{{ producto.nombre }}</h3>
+                    <p class="product-desc">Una pieza de fé acabado único en diseño metálico brillante.</p>
+                    <p class="precio">${{ producto.precio }}</p>
+                    <p class="stock-info">Stock: {{ producto.stock }}</p>
+
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    <!-- FOOTER -->
+    <footer class="footer reveal reveal-up">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h2 class="cursive-title">Joya</h2>
+                <p>Elegancia y brillo en cada detalle. Piezas únicas para momentos inolvidables.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h3>Categorías</h3>
+                    <ul>
+                        <li><a href="#catalogo">Anillos</a></li>
+                        <li><a href="#catalogo">Pulseras</a></li>
+                        <li><a href="#catalogo">Aretes</a></li>
+                        <li><a href="#catalogo">Collares</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Empresa</h3>
+                    <ul>
+                        <li><a href="#about">Sobre Nosotros</a></li>
+                        <li><a href="#services">Servicios</a></li>
+                        <li><a href="#ubicacion">Ubicación</a></li>
+                        <li><a href="#contact">Contacto</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Joya. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ==================== FILTRADO DE PRODUCTOS POR CATEGORÍA ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterItems = document.querySelectorAll('.filter-item');
+            const productCards = document.querySelectorAll('.product-card');
+            
+            console.log('Productos encontrados:', productCards.length);
+            productCards.forEach(card => {
+                console.log('Producto categoría:', card.getAttribute('data-categoria'));
+            });
+            
+            // Manejar clic en los filtros
+            filterItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const categoria = this.getAttribute('data-categoria');
+                    console.log('Filtrando por categoría:', categoria);
+                    
+                    // Remover clase active de todos los filtros
+                    filterItems.forEach(filter => {
+                        filter.querySelector('.filter-dot').classList.remove('active');
+                    });
+                    
+                    // Agregar clase active al filtro seleccionado
+                    this.querySelector('.filter-dot').classList.add('active');
+                    
+                    // Filtrar productos
+                    filtrarProductos(categoria);
+                });
+            });
+            
+            // Función para filtrar productos
+            function filtrarProductos(categoria) {
+                let productosVisibles = 0;
+                
+                productCards.forEach(card => {
+                    const cardCategoria = card.getAttribute('data-categoria');
+                    
+                    if (categoria === 'todos' || cardCategoria === categoria) {
+                        card.style.display = 'block';
+                        productosVisibles++;
+                        
+                        // Animación de aparición
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            card.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 10);
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                
+                console.log('Productos visibles:', productosVisibles);
+                
+                // Mostrar mensaje si no hay productos en la categoría
+                if (productosVisibles === 0 && categoria !== 'todos') {
+                    mostrarMensajeSinProductos(categoria);
+                } else {
+                    ocultarMensajeSinProductos();
+                }
+            }
+            
+            // Función para mostrar mensaje cuando no hay productos
+            function mostrarMensajeSinProductos(categoria) {
+                let mensaje = document.getElementById('no-products-message');
+                
+                if (!mensaje) {
+                    mensaje = document.createElement('div');
+                    mensaje.id = 'no-products-message';
+                    mensaje.className = 'no-products-message';
+                    document.querySelector('.products-grid').appendChild(mensaje);
+                }
+                
+                const categoriaTexto = categoria.toLowerCase();
+                mensaje.innerHTML = `
+                    <div class="message-content">
+                        <i class="fa-solid fa-box-open"></i>
+                        <h3>No hay productos disponibles</h3>
+                        <p>Actualmente no tenemos productos en ${categoriaTexto}.</p>
+                        <button class="btn-show-all">Mostrar todos los productos</button>
+                    </div>
+                `;
+                
+                // Agregar evento al botón
+                mensaje.querySelector('.btn-show-all').addEventListener('click', function() {
+                    document.querySelector('[data-categoria="todos"] .filter-dot').classList.add('active');
+                    document.querySelectorAll('.filter-item:not([data-categoria="todos"]) .filter-dot').forEach(dot => {
+                        dot.classList.remove('active');
+                    });
+                    filtrarProductos('todos');
+                });
+            }
+            
+            // Función para ocultar mensaje
+            function ocultarMensajeSinProductos() {
+                const mensaje = document.getElementById('no-products-message');
+                if (mensaje) {
+                    mensaje.remove();
+                }
+            }
+            
+            // Inicializar mostrando todos los productos
+            filtrarProductos('todos');
+        });
+    </script>
+    
+    <script src="{{ url_for('servir_js', filename='script.js') }}"></script>
+</body>
+
+</html>
