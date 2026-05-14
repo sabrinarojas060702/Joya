@@ -85,10 +85,14 @@
             display: flex;
             flex-direction: column;
             padding: 0;
-            position: relative;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
             z-index: 100;
             transition: transform var(--transition), width var(--transition), min-width var(--transition);
             box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3);
+            overflow-y: auto;
         }
 
         .sidebar-logo {
@@ -194,6 +198,11 @@
         .sidebar.collapsed {
             width: 70px;
             min-width: 70px;
+        }
+        
+        /* Ajustar margen del contenido principal cuando sidebar está colapsado */
+        .sidebar.collapsed ~ .main-content {
+            margin-left: 70px;
         }
         .sidebar.collapsed .logo-text,
         .sidebar.collapsed .logo-dot,
@@ -330,6 +339,8 @@
             flex-direction: column;
             min-width: 0;
             background: var(--bg-main);
+            margin-left: var(--sidebar-width);
+            transition: margin-left var(--transition);
         }
 
         /* ==================== TOP BAR ==================== */
@@ -907,6 +918,11 @@
             .sidebar-overlay {
                 display: block;
             }
+            
+            /* En móvil, el contenido principal no tiene margen izquierdo */
+            .main-content {
+                margin-left: 0 !important;
+            }
             .sidebar-overlay.active {
                 opacity: 1;
                 pointer-events: all;
@@ -1400,4 +1416,358 @@
         width: 100px;
         height: 100px;
     }
+}
+/* ==================== ESTILOS PARA VALIDACIÓN VISUAL DE INPUTS ==================== */
+.form-group input.valid,
+.form-group select.valid {
+    border-color: #10b981 !important;
+    background-color: rgba(16, 185, 129, 0.05) !important;
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2) !important;
+    transition: all 0.3s ease !important;
+}
+
+.form-group input.valid:focus,
+.form-group select.valid:focus {
+    border-color: #10b981 !important;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.3) !important;
+}
+
+/* Contenedor para inputs que permite posicionar el check correctamente */
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+/* Indicador visual para inputs válidos */
+.input-wrapper .valid-indicator {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #10b981;
+    font-size: 1rem;
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 5;
+    pointer-events: none;
+}
+
+.input-wrapper input.valid + .valid-indicator,
+.input-wrapper select.valid + .valid-indicator {
+    opacity: 1;
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* Estilos para el área de subida de archivos cuando tiene archivo */
+.file-drop-area.has-file {
+    border-color: #10b981 !important;
+    background-color: rgba(16, 185, 129, 0.1) !important;
+    border-style: solid !important;
+    border-width: 2px !important;
+    transition: all 0.3s ease !important;
+}
+
+.file-drop-area.has-file .file-msg i {
+    color: #10b981 !important;
+    transform: scale(1.1);
+    transition: all 0.3s ease;
+}
+
+.file-drop-area.has-file .file-msg::after {
+    content: "✓ ARCHIVO CARGADO";
+    background: #10b981;
+    color: white !important;
+    font-weight: 700;
+    font-size: 0.75rem;
+    margin-top: 10px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    display: inline-block;
+    animation: fadeIn 0.5s ease;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+}
+
+/* Estilos para labels cuando el input es válido */
+.form-group input.valid ~ label,
+.form-group select.valid ~ label {
+    color: #10b981 !important;
+    font-weight: 600 !important;
+}
+
+/* Animación para mostrar el check */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Contenedor de formulario con posición relativa para los indicadores */
+.form-group {
+    position: relative;
+}
+
+/* Estilos para el botón de submit cuando todos los campos están válidos */
+.btn-submit:enabled {
+    background: linear-gradient(135deg, #10b981, #34d399);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+}
+
+.btn-submit:enabled:hover {
+    background: linear-gradient(135deg, #0da271, #10b981);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.btn-submit:disabled {
+    background: #94a3b8;
+    color: #cbd5e1;
+    cursor: not-allowed;
+    padding: 12px 24px;
+    border-radius: 8px;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+}
+
+/* Animación para los indicadores */
+@keyframes pulse {
+    0% { transform: translateY(-50%) scale(1); }
+    50% { transform: translateY(-50%) scale(1.1); }
+    100% { transform: translateY(-50%) scale(1); }
+}
+
+
+
+.file-drop-area.has-file .file-msg i {
+    color: #10b981 !important;
+    transform: scale(1.1);
+    transition: all 0.3s ease;
+}
+
+/* ==================== MODAL DE ELIMINACIÓN ==================== */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.modal-card {
+    background: var(--bg-card);
+    width: 90%;
+    max-width: 400px;
+    padding: 32px;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-xl);
+    text-align: center;
+    transform: translateY(20px);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 1px solid var(--border);
+}
+
+.modal-overlay.active .modal-card {
+    transform: translateY(0);
+}
+
+.modal-icon {
+    width: 64px;
+    height: 64px;
+    background: #fef2f2;
+    color: #ef4444;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin: 0 auto 20px;
+}
+
+.modal-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+}
+
+.modal-text {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.modal-actions button, 
+.modal-actions a {
+    flex: 1;
+    padding: 12px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-cancel {
+    background: #f1f5f9;
+    color: var(--text-medium);
+    border: 1px solid var(--border);
+}
+
+.btn-cancel:hover {
+    background: #e2e8f0;
+}
+
+.btn-confirm {
+    background: #ef4444;
+    color: white !important;
+    border: none;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.btn-confirm:hover {
+    background: #dc2626;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(239, 68, 68, 0.4);
+}
+/* ==================== TOAST NOTIFICATIONS ==================== */
+.toast-container {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    pointer-events: none;
+}
+
+.toast {
+    min-width: 300px;
+    max-width: 400px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-left: 6px solid var(--accent);
+    transform: translateX(120%);
+    transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55), opacity 0.4s ease;
+    opacity: 0;
+    pointer-events: all;
+    position: relative;
+    overflow: hidden;
+}
+
+.toast.show {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.toast-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.2rem;
+}
+
+.toast-success { border-left-color: #10b981; }
+.toast-success .toast-icon { background: #ecfdf5; color: #10b981; }
+
+.toast-error { border-left-color: #ef4444; }
+.toast-error .toast-icon { background: #fef2f2; color: #ef4444; }
+
+.toast-info { border-left-color: #3b82f6; }
+.toast-info .toast-icon { background: #eff6ff; color: #3b82f6; }
+
+.toast-content {
+    flex: 1;
+}
+
+.toast-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #1e293b;
+    margin-bottom: 2px;
+}
+
+.toast-message {
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+.toast-close {
+    background: none;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 4px;
+    font-size: 1.1rem;
+    transition: color 0.2s;
+}
+
+.toast-close:hover {
+    color: #475569;
+}
+
+.toast-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.toast-progress-bar {
+    height: 100%;
+    width: 100%;
+    background: currentColor;
+    opacity: 0.3;
+    transform-origin: left;
+    animation: toast-progress 5s linear forwards;
+}
+
+@keyframes toast-progress {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
 }

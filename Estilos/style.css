@@ -913,6 +913,56 @@ section {
 }
 
 @media (max-width: 768px) {
+   .filter-bar {
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.ubicacion-image{
+    display: none;
+}
+.ubicacion{
+min-height: 500px;
+}
+.icon-wrapper{
+    margin: auto;
+}
+.location-info h3{
+    padding-top: 20px;
+}
+.service-img-wrapper{
+    width: 130px;
+    height: 130px;
+}
+.features-grid{
+gap: 1rem;
+}
+.feature-item{
+        max-width: 400px;
+        min-height: 250px;
+}
+.feature-icon{
+width: 50px;
+    height: 50px;
+}
+.feature-item h3{
+    font-size: 1.3rem;
+}
+.products-grid{
+grid-template-columns: repeat(auto-fit, minmax(130px, 2fr));
+}
+.product-card {
+    
+    padding: 1rem;
+    height: 390px;
+    width: 160px;
+    
+}
+.precio {
+    font-size: 20px;
+}
+.product-desc{
+    margin-bottom: 0px;
+}
 
     /* Navbar Mobile */
     .menu-icon {
@@ -1246,4 +1296,238 @@ section {
 /* Transición suave para productos */
 .product-card {
     transition: opacity 0.3s ease, transform 0.3s ease;
+}
+/* ==================== NUEVO MENÚ HAMBURGUESA ==================== */
+.mobile-menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.mobile-menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.mobile-menu-container {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 300px;
+    height: 100%;
+    background-color: var(--color-brown-dark);
+    z-index: 1000;
+    transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    box-shadow: -5px 0 20px rgba(0, 0, 0, 0.3);
+}
+
+.mobile-menu-container.active {
+    right: 0;
+}
+
+.mobile-menu-header {
+    padding: 20px;
+    display: flex;
+    justify-content: flex-end;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.menu-close-btn {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.1);
+    transition: background-color 0.2s ease;
+}
+
+.menu-close-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.menu-close-btn i {
+    font-size: 1.5rem;
+    color: white;
+}
+
+.mobile-menu-content {
+    flex: 1;
+    padding: 30px 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.mobile-menu-content .nav-item-dropdown {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.mobile-menu-content .nav-item-dropdown > a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.3rem;
+    color: white;
+    padding: 12px 15px;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+    font-family: var(--accent-font);
+    font-weight: 500;
+}
+
+.mobile-menu-content .nav-item-dropdown > a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.mobile-menu-content .nav-item-dropdown > a i {
+    font-size: 0.9rem;
+    transition: transform 0.3s ease;
+}
+
+.mobile-menu-content .nav-item-dropdown.open > a i {
+    transform: rotate(180deg);
+}
+
+.mobile-menu-content .dropdown-content {
+    position: static;
+    transform: none;
+    width: 100%;
+    background: transparent;
+    box-shadow: none;
+    border: none;
+    opacity: 1;
+    visibility: visible;
+    display: none;
+    padding: 10px 0 10px 20px;
+    margin-top: 5px;
+}
+
+.mobile-menu-content .nav-item-dropdown.open .dropdown-content {
+    display: block;
+}
+
+.mobile-menu-content .dropdown-content a {
+    color: rgba(255, 255, 255, 0.8) !important;
+    padding: 10px 15px;
+    font-size: 1.1rem;
+    border-radius: 6px;
+    margin-bottom: 5px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.mobile-menu-content .dropdown-content a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white !important;
+}
+
+.mobile-contact-link {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mobile-contact-link a {
+    display: block;
+    text-align: center;
+    font-size: 1.3rem;
+    color: white;
+    padding: 15px;
+    background-color: var(--color-brown-light);
+    border-radius: 8px;
+    font-family: var(--accent-font);
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+.mobile-contact-link a:hover {
+    background-color: var(--color-brown-medium);
+}
+
+/* Prevenir scroll cuando el menú está abierto */
+body.menu-open {
+    overflow: hidden;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+}
+
+/* Ocultar el menú antiguo en móvil */
+@media (max-width: 768px) {
+    .contenido_elementos {
+        display: none !important;
+    }
+    
+    .contact-link {
+        display: none;
+    }
+}
+
+/* Mostrar el menú antiguo en desktop */
+@media (min-width: 769px) {
+    .mobile-menu-container,
+    .mobile-menu-overlay {
+        display: none !important;
+    }
+    
+    .menu-icon {
+        display: none !important;
+    }
+}
+
+/* --- EMPTY STATES --- */
+.no-products-empty-state {
+    padding: 4rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+    margin: 2rem auto;
+    max-width: 600px;
+    border: 2px dashed var(--color-brown-medium);
+}
+
+.no-products-empty-state i {
+    font-size: 4rem;
+    color: var(--color-brown-light);
+    opacity: 0.6;
+}
+
+.no-products-empty-state h3 {
+    font-family: var(--accent-font);
+    font-size: 1.8rem;
+    color: var(--color-brown-dark);
+}
+
+.no-products-empty-state p {
+    color: #888;
+    font-size: 1.1rem;
+}
+
+.no-services-message {
+    width: 100%;
+    padding: 3rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    color: white;
+    font-size: 1.2rem;
+    font-style: italic;
+    border: 1px solid rgba(255, 255, 255, 0.2);
 }

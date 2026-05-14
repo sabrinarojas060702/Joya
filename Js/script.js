@@ -45,34 +45,60 @@ document.addEventListener('DOMContentLoaded', () => {
         revealObserver.observe(el);
     });
 
-    // Hamburger menu toggle
+    // Nuevo menú hamburguesa toggle
     const menuIcon = document.querySelector('.menu-icon');
-    const navMenu = document.querySelector('.contenido_elementos');
+    const mobileMenuContainer = document.querySelector('.mobile-menu-container');
+    const mobileMenuOverlay = document.querySelector('.mobile-menu-overlay');
+    const menuCloseBtn = document.querySelector('.menu-close-btn');
+    const body = document.body;
     
-    if (menuIcon && navMenu) {
+    if (menuIcon && mobileMenuContainer && mobileMenuOverlay) {
+        // Abrir menú
         menuIcon.addEventListener('click', (e) => {
             e.stopPropagation();
-            navMenu.classList.toggle('active');
+            mobileMenuContainer.classList.add('active');
+            mobileMenuOverlay.classList.add('active');
+            body.classList.add('menu-open');
             
-            // Change icon from bars to X
-            const icon = menuIcon.querySelector('i');
-            if (navMenu.classList.contains('active')) {
-                icon.classList.remove('fa-bars');
-                icon.classList.add('fa-xmark');
-            } else {
-                icon.classList.remove('fa-xmark');
-                icon.classList.add('fa-bars');
+            // Ocultar el icono del menú hamburguesa
+            menuIcon.style.display = 'none';
+        });
+        
+        // Cerrar menú con botón X
+        if (menuCloseBtn) {
+            menuCloseBtn.addEventListener('click', () => {
+                closeMobileMenu();
+            });
+        }
+        
+        // Cerrar menú con overlay
+        mobileMenuOverlay.addEventListener('click', () => {
+            closeMobileMenu();
+        });
+        
+        // Cerrar menú con Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && mobileMenuContainer.classList.contains('active')) {
+                closeMobileMenu();
             }
         });
-    }
-
-    // Close menu when clicking outside
-    document.addEventListener('click', (e) => {
-        if (navMenu && navMenu.classList.contains('active') && !navMenu.contains(e.target) && !menuIcon.contains(e.target)) {
-            navMenu.classList.remove('active');
-            menuIcon.querySelector('i').classList.replace('fa-xmark', 'fa-bars');
+        
+        // Función para cerrar el menú
+        function closeMobileMenu() {
+            mobileMenuContainer.classList.remove('active');
+            mobileMenuOverlay.classList.remove('active');
+            body.classList.remove('menu-open');
+            
+            // Mostrar nuevamente el icono del menú hamburguesa
+            menuIcon.style.display = 'flex';
+            
+            // Cerrar todos los dropdowns
+            const dropdowns = document.querySelectorAll('.nav-item-dropdown');
+            dropdowns.forEach(dropdown => {
+                dropdown.classList.remove('open');
+            });
         }
-    });
+    }
 
     // Mobile Dropdowns (Click instead of hover on small screens)
     const dropdowns = document.querySelectorAll('.nav-item-dropdown');
@@ -88,7 +114,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 
                 // Close others
                 dropdowns.forEach(other => {
-                    if (other !== dropdown) other.classList.remove('open');
+                    if (other !== dropdown && other.closest('.mobile-menu-content')) {
+                        other.classList.remove('open');
+                    }
                 });
             }
         });

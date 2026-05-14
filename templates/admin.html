@@ -12,6 +12,20 @@
 </head>
 <body>
     <div class="app-container">
+        <!-- Contenedor de Toasts -->
+        <div class="toast-container" id="toastContainer"></div>
+        
+        <!-- Contenedor oculto para mensajes flash (evita errores de JS en el IDE) -->
+        <div id="flash-messages" style="display: none;">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="flash-message" data-category="{{ category }}" data-message="{{ message }}"></div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+        </div>
+
         <!-- ==================== SIDEBAR OVERLAY ==================== -->
         <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
@@ -57,13 +71,7 @@
                 </a>
             </nav>
             
-            <div class="sidebar-footer">
-                
-                <div class="user-info-sm">
-                    <span class="user-name-sm">Jonas Kanwald</span>
-                    <span class="user-role-sm">Premium User</span>
-                </div>
-            </div>
+           
         </aside>
 
         <!-- ==================== MAIN CONTENT ==================== -->
@@ -98,29 +106,38 @@
                             </div>
                         </div>
                         <div class="transaction-list">
-                            <form method="POST" action="{{ url_for('agregar_producto') }}" class="product-form" enctype="multipart/form-data">
+                            <form method="POST" action="{{ url_for('agregar_producto') }}" class="product-form" enctype="multipart/form-data" id="productForm">
                                 <div class="form-row">
                                     <div class="form-group">
                                         <label for="nombre">Nombre del Producto</label>
-                                        <input type="text" id="nombre" name="nombre" required placeholder="Ej: Anillo Aurora">
+                                        <div class="input-wrapper">
+                                            <input type="text" id="nombre" name="nombre" required placeholder="Ej: Anillo Aurora">
+                                            <span class="valid-indicator"><i class="fa-solid fa-check"></i></span>
+                                        </div>
                                     </div>
                                     <div class="form-group">
                                         <label for="precio">Precio ($)</label>
-                                        <input type="number" step="0.01" id="precio" name="precio" required placeholder="Ej: 100.00">
+                                        <div class="input-wrapper">
+                                            <input type="number" step="0.01" id="precio" name="precio" required placeholder="Ej: 100.00">
+                                            <span class="valid-indicator"><i class="fa-solid fa-check"></i></span>
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="form-row">
                                     <div class="form-group">
                                         <label for="categoria">Categoría</label>
-                                        <select id="categoria" name="categoria" required>
-                                            <option value="">Seleccionar categoría</option>
-                                            <option value="Anillo">Anillo</option>
-                                            <option value="Aretes">Aretes</option>
-                                            <option value="Dijes">Dijes</option>
-                                            <option value="Tobilleras">Tobilleras</option>
-                                            <option value="Gargantilla">Gargantilla</option>
-                                            <option value="Esclavas">Esclavas</option>
-                                        </select>
+                                        <div class="input-wrapper">
+                                            <select id="categoria" name="categoria" required>
+                                                <option value="">Seleccionar categoría</option>
+                                                <option value="Anillo">Anillo</option>
+                                                <option value="Aretes">Aretes</option>
+                                                <option value="Dijes">Dijes</option>
+                                                <option value="Tobilleras">Tobilleras</option>
+                                                <option value="Gargantilla">Gargantilla</option>
+                                                <option value="Esclavas">Esclavas</option>
+                                            </select>
+                                            <span class="valid-indicator"><i class="fa-solid fa-check"></i></span>
+                                        </div>
                                     </div>
                                     <div class="form-group">
                                         <label for="imagen">Imagen del Producto</label>
@@ -142,10 +159,13 @@
                                 <div class="form-row">
                                     <div class="form-group">
                                         <label for="stock">Stock disponible</label>
-                                        <input type="number" id="stock" name="stock" required placeholder="Ej: 10">
+                                        <div class="input-wrapper">
+                                            <input type="number" id="stock" name="stock" required placeholder="Ej: 10">
+                                            <span class="valid-indicator"><i class="fa-solid fa-check"></i></span>
+                                        </div>
                                     </div>
                                     <div class="form-group">
-                                        <button type="submit" class="btn-submit">
+                                        <button type="submit" class="btn-submit" id="submitBtn" disabled>
                                             <i class="fa-solid fa-plus"></i> Agregar Producto
                                         </button>
                                     </div>
@@ -176,7 +196,7 @@
                         <div class="product-summary">
                             <div class="summary-item">
                                 <span class="summary-label">Total Valor: </span>
-                                <span class="summary-value">${{ productos|sum(attribute='precio') * productos|sum(attribute='stock') }}</span>
+                                <span class="summary-value">${{ productos|valor_total_inventario }}</span>
                             </div>
                             <div class="summary-item">
                                 <span class="summary-label">Total Stock:</span>
@@ -223,11 +243,11 @@
                                         <td>{{ producto.stock }}</td>
                                         <td>
                                             <div class="product-thumbnail">
-                                                <img src="{{ url_for('servir_img', filename=producto.imagen) }}" alt="{{ producto.nombre }}" onerror="this.src='{{ url_for('servir_img', filename='Gemini_Generated_Image_suwez2suwez2suwe.png') }}'">
+                                                <img src="{{ url_for('servir_img', filename=producto.imagen) }}" alt="{{ producto.nombre }}" onerror="handleImageError(this)">
                                             </div>
                                         </td>
                                         <td>
-                                            <a href="{{ url_for('eliminar_producto', id=producto.id) }}" class="btn-delete" onclick="return confirm('¿Estás seguro de eliminar este producto?')">
+                                            <a href="{{ url_for('eliminar_producto', id=producto.id) }}" class="btn-delete">
                                                 <i class="fa-solid fa-trash"></i> Eliminar
                                             </a>
                                         </td>
@@ -243,8 +263,29 @@
             </div>
         </main>
     </div>
+    
+    <!-- Modal de Confirmación de Eliminación -->
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal-card">
+            <div class="modal-icon">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3 class="modal-title">¿Estás seguro?</h3>
+            <p class="modal-text">Esta acción eliminará el producto permanentemente del inventario. Esta operación no se puede deshacer.</p>
+            <div class="modal-actions">
+                <button class="btn-cancel" id="cancelDelete">Cancelar</button>
+                <a href="#" class="btn-confirm" id="confirmDelete">Eliminar Producto</a>
+            </div>
+        </div>
+    </div>
 
     <script>
+        // Función para manejar errores de carga de imágenes (evita errores de JS en el IDE)
+        function handleImageError(img) {
+            img.onerror = null; // Evitar bucle infinito
+            img.src = "{{ url_for('servir_img', filename='Gemini_Generated_Image_suwez2suwez2suwe.png') }}";
+        }
+
         document.addEventListener('DOMContentLoaded', function() {
             // ==================== SIDEBAR TOGGLE ====================
             const menuToggle = document.getElementById('menuToggle');
@@ -586,12 +627,304 @@
                 });
             }
 
-            console.log('✅ Mooney Dashboard cargado correctamente');
-            console.log('📊 Charts inicializados');
-            console.log('📱 Responsive listo (Flexbox)');
-            console.log('👤 Usuario: Jonas Kanwald');
-            console.log('💰 Balance: $53,250');
+            // ==================== VALIDACIÓN VISUAL DE FORMULARIO ====================
+            const productForm = document.getElementById('productForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const fileDropArea = document.getElementById('fileDropArea');
+            const fileInput = document.getElementById('imagen');
+            const filePreview = document.getElementById('filePreview');
+
+            // Elementos del formulario a validar
+            const formInputs = {
+                nombre: document.getElementById('nombre'),
+                precio: document.getElementById('precio'),
+                categoria: document.getElementById('categoria'),
+                imagen: fileInput,
+                stock: document.getElementById('stock')
+            };
+
+            // Función para verificar si un input está válido
+            function isValidInput(input) {
+                if (!input) return false;
+                
+                if (input.type === 'file') {
+                    return input.files && input.files.length > 0;
+                }
+                
+                if (input.type === 'select-one') {
+                    return input.value !== '';
+                }
+                
+                return input.value.trim() !== '';
+            }
+
+            // Función para actualizar el estado visual de un input
+            function updateInputVisual(input) {
+                const isValid = isValidInput(input);
+                
+                // Depuración
+                console.log(`Validando ${input.id || input.name}:`, {
+                    type: input.type,
+                    value: input.value,
+                    files: input.files ? input.files.length : 0,
+                    isValid: isValid
+                });
+                
+                if (isValid) {
+                    input.classList.add('valid');
+                    console.log(`✓ ${input.id || input.name} marcado como VÁLIDO`);
+                    
+                    // Para el área de subida de archivos
+                    if (input.type === 'file' && fileDropArea) {
+                        fileDropArea.classList.add('has-file');
+                        console.log('Área de archivo marcada como VÁLIDA (verde)');
+                    }
+                } else {
+                    input.classList.remove('valid');
+                    console.log(`✗ ${input.id || input.name} marcado como INVÁLIDO`);
+                    
+                    // Para el área de subida de archivos
+                    if (input.type === 'file' && fileDropArea) {
+                        fileDropArea.classList.remove('has-file');
+                        console.log('Área de archivo marcada como INVÁLIDA');
+                    }
+                }
+                
+                return isValid;
+            }
+
+            // Función para verificar si todos los campos están válidos
+            function checkAllInputs() {
+                console.log('=== VERIFICANDO TODOS LOS INPUTS ===');
+                let allValid = true;
+                let validCount = 0;
+                let totalCount = 0;
+                
+                for (const key in formInputs) {
+                    totalCount++;
+                    if (updateInputVisual(formInputs[key])) {
+                        validCount++;
+                    } else {
+                        allValid = false;
+                    }
+                }
+                
+                console.log(`Resultado: ${validCount}/${totalCount} campos válidos`);
+                console.log(`Botón submit: ${allValid ? 'HABILITADO' : 'DESHABILITADO'}`);
+                
+                // Habilitar o deshabilitar el botón de submit
+                submitBtn.disabled = !allValid;
+                
+                return allValid;
+            }
+
+            // Event listeners para inputs de texto/número/select
+            formInputs.nombre.addEventListener('input', checkAllInputs);
+            formInputs.precio.addEventListener('input', checkAllInputs);
+            formInputs.categoria.addEventListener('change', checkAllInputs);
+            formInputs.stock.addEventListener('input', checkAllInputs);
+
+            // Event listener para el input de archivo
+            if (fileInput) {
+                fileInput.addEventListener('change', function(e) {
+                    checkAllInputs();
+                    
+                    // Mostrar vista previa de la imagen
+                    if (this.files && this.files[0]) {
+                        const reader = new FileReader();
+                        
+                        reader.onload = function(e) {
+                            const fileSize = (fileInput.files[0].size / 1024 / 1024).toFixed(2) + ' MB';
+                            filePreview.innerHTML = `
+                                <div class="preview-container">
+                                    <div class="preview-image">
+                                        <img src="${e.target.result}" alt="Vista previa">
+                                    </div>
+                                    <div class="preview-info">
+                                        <div class="preview-name">${fileInput.files[0].name}</div>
+                                        <div class="preview-size">${fileSize}</div>
+                                        <div style="margin-top: 8px; font-size: 0.85rem; color: #10b981; font-weight: 600;">
+                                            <i class="fa-solid fa-check-circle"></i> Imagen cargada correctamente
+                                        </div>
+                                    </div>
+                                    <button type="button" class="preview-remove" id="removeImage" title="Eliminar imagen">
+                                        <i class="fa-solid fa-xmark"></i>
+                                    </button>
+                                </div>
+                            `;
+                            filePreview.classList.add('has-preview');
+
+                            // Listener para el botón de eliminar vista previa
+                            document.getElementById('removeImage').addEventListener('click', function() {
+                                fileInput.value = '';
+                                filePreview.innerHTML = '';
+                                filePreview.classList.remove('has-preview');
+                                checkAllInputs();
+                            });
+                        };
+                        
+                        reader.readAsDataURL(this.files[0]);
+                    } else {
+                        filePreview.innerHTML = '';
+                        filePreview.classList.remove('has-preview');
+                    }
+                });
+            }
+
+            // Drag and drop para el área de subida de archivos
+            if (fileDropArea) {
+                // Prevenir comportamientos por defecto
+                ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                    fileDropArea.addEventListener(eventName, preventDefaults, false);
+                });
+
+                function preventDefaults(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+
+                // Efectos visuales durante el drag
+                ['dragenter', 'dragover'].forEach(eventName => {
+                    fileDropArea.addEventListener(eventName, highlight, false);
+                });
+
+                ['dragleave', 'drop'].forEach(eventName => {
+                    fileDropArea.addEventListener(eventName, unhighlight, false);
+                });
+
+                function highlight() {
+                    fileDropArea.classList.add('dragover');
+                }
+
+                function unhighlight() {
+                    fileDropArea.classList.remove('dragover');
+                }
+
+                // Manejar el drop
+                fileDropArea.addEventListener('drop', handleDrop, false);
+
+                function handleDrop(e) {
+                    const dt = e.dataTransfer;
+                    const files = dt.files;
+                    
+                    if (files.length > 0) {
+                        fileInput.files = files;
+                        // Disparar el evento change manualmente
+                        const event = new Event('change');
+                        fileInput.dispatchEvent(event);
+                    }
+                }
+
+                // Click en el área para abrir el selector de archivos
+                fileDropArea.addEventListener('click', function() {
+                    fileInput.click();
+                });
+            }
+
+            // Verificar estado inicial al cargar la página
+            checkAllInputs();
+
+            // ==================== MODAL DE ELIMINACIÓN ====================
+            const deleteModal = document.getElementById('deleteModal');
+            const cancelDelete = document.getElementById('cancelDelete');
+            const confirmDelete = document.getElementById('confirmDelete');
+            const deleteButtons = document.querySelectorAll('.btn-delete');
+
+            let deleteUrl = '';
+
+            deleteButtons.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    deleteUrl = this.getAttribute('href');
+                    confirmDelete.setAttribute('href', deleteUrl);
+                    deleteModal.classList.add('active');
+                });
+            });
+
+            cancelDelete.addEventListener('click', function() {
+                deleteModal.classList.remove('active');
+            });
+
+            // Cerrar al hacer clic fuera del modal
+            deleteModal.addEventListener('click', function(e) {
+                if (e.target === deleteModal) {
+                    deleteModal.classList.remove('active');
+                }
+            });
+
+
+            // ==================== SISTEMA DE TOASTS ====================
+            function showToast(message, type = 'success') {
+                const container = document.getElementById('toastContainer');
+                if (!container) return;
+
+                const toast = document.createElement('div');
+                toast.className = `toast toast-${type}`;
+                
+                let icon = 'fa-check-circle';
+                let title = '¡Éxito!';
+                
+                if (type === 'error') {
+                    icon = 'fa-times-circle';
+                    title = 'Error';
+                } else if (type === 'info') {
+                    icon = 'fa-info-circle';
+                    title = 'Información';
+                } else if (type === 'warning') {
+                    icon = 'fa-exclamation-triangle';
+                    title = 'Atención';
+                }
+                
+                toast.innerHTML = `
+                    <div class="toast-icon">
+                        <i class="fa-solid ${icon}"></i>
+                    </div>
+                    <div class="toast-content">
+                        <div class="toast-title">${title}</div>
+                        <div class="toast-message">${message}</div>
+                    </div>
+                    <button class="toast-close">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                    <div class="toast-progress">
+                        <div class="toast-progress-bar"></div>
+                    </div>
+                `;
+                
+                container.appendChild(toast);
+                
+                // Trigger animation
+                setTimeout(() => toast.classList.add('show'), 10);
+                
+                // Auto close
+                const timer = setTimeout(() => {
+                    closeToast(toast);
+                }, 5000);
+                
+                // Close on click
+                toast.querySelector('.toast-close').addEventListener('click', () => {
+                    clearTimeout(timer);
+                    closeToast(toast);
+                });
+            }
+
+            function closeToast(toast) {
+                toast.classList.remove('show');
+                setTimeout(() => {
+                    toast.remove();
+                }, 500);
+            }
+
+            // Mostrar mensajes flash de Flask (ahora leídos desde el DOM para evitar errores del IDE)
+            document.querySelectorAll('.flash-message').forEach(el => {
+                const message = el.getAttribute('data-message');
+                const category = el.getAttribute('data-category');
+                showToast(message, category);
+            });
+
         });
+
     </script>
 </body>
 </html>
+

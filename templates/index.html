@@ -26,6 +26,62 @@
             <div class="menu-icon">
                 <i class="fa-solid fa-bars"></i>
             </div>
+            
+            <!-- Menú hamburguesa completo -->
+            <div class="mobile-menu-overlay"></div>
+            <div class="mobile-menu-container">
+                <div class="mobile-menu-header">
+                    <div class="menu-close-btn">
+                        <i class="fa-solid fa-xmark"></i>
+                    </div>
+                </div>
+                <div class="mobile-menu-content">
+                    <div class="nav-item-dropdown">
+                        <a href="#catalogo">Anillos <i class="fa-solid fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="#">Anillo 1</a>
+                            <a href="#">Anillo 2</a>
+                            <a href="#">Anillo 3</a>
+                        </div>
+                    </div>
+                    <div class="nav-item-dropdown">
+                        <a href="#catalogo">Pulseras <i class="fa-solid fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="#">Pulsera 1</a>
+                            <a href="#">Pulsera 2</a>
+                            <a href="#">Pulsera 3</a>
+                        </div>
+                    </div>
+                    <div class="nav-item-dropdown">
+                        <a href="#catalogo">Aretes <i class="fa-solid fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="#">Arete 1</a>
+                            <a href="#">Arete 2</a>
+                            <a href="#">Arete 3</a>
+                        </div>
+                    </div>
+                    <div class="nav-item-dropdown">
+                        <a href="#catalogo">Tobilleras <i class="fa-solid fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="#">Tobillera 1</a>
+                            <a href="#">Tobillera 2</a>
+                            <a href="#">Tobillera 3</a>
+                        </div>
+                    </div>
+                    <div class="nav-item-dropdown">
+                        <a href="#catalogo">Dijes <i class="fa-solid fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="#">Dije 1</a>
+                            <a href="#">Dije 2</a>
+                            <a href="#">Dije 3</a>
+                        </div>
+                    </div>
+                    <div class="mobile-contact-link">
+                        <a href="#contact">Contactanos</a>
+                    </div>
+                </div>
+            </div>
+
             <div class="contenido_elementos">
                 <div class="nav-item-dropdown">
                     <a href="#catalogo">Anillos <i class="fa-solid fa-chevron-down"></i></a>
@@ -220,42 +276,48 @@
         </div>
 
         <div class="services-grid">
-            <div class="service-item">
-                <div class="service-img-wrapper">
-                    <img src="{{ url_for('servir_img', filename='anillo.jpeg') }}" alt="Servicio 1">
+            {% if productos %}
+                <div class="service-item">
+                    <div class="service-img-wrapper">
+                        <img src="{{ url_for('servir_img', filename='anillo.jpeg') }}" alt="Servicio 1">
+                    </div>
+                    <p>Anillos</p>
                 </div>
-                <p>Anillos</p>
-            </div>
-            <div class="service-item">
-                <div class="service-img-wrapper">
-                    <img src="{{ url_for('servir_img', filename='arete.jpeg') }}" alt="Servicio 2">
+                <div class="service-item">
+                    <div class="service-img-wrapper">
+                        <img src="{{ url_for('servir_img', filename='arete.jpeg') }}" alt="Servicio 2">
+                    </div>
+                    <p>Aretes</p>
                 </div>
-                <p>Aretes</p>
-            </div>
-            <div class="service-item">
-                <div class="service-img-wrapper">
-                    <img src="{{ url_for('servir_img', filename='dije.jpeg') }}" alt="Servicio 3">
+                <div class="service-item">
+                    <div class="service-img-wrapper">
+                        <img src="{{ url_for('servir_img', filename='dije.jpeg') }}" alt="Servicio 3">
+                    </div>
+                    <p>Dijes</p>
                 </div>
-                <p>Dijes</p>
-            </div>
-            <div class="service-item">
-                <div class="service-img-wrapper">
-                    <img src="{{ url_for('servir_img', filename='tobillera.jpeg') }}" alt="Servicio 4">
+                <div class="service-item">
+                    <div class="service-img-wrapper">
+                        <img src="{{ url_for('servir_img', filename='tobillera.jpeg') }}" alt="Servicio 4">
+                    </div>
+                    <p>Tobilleras</p>
                 </div>
-                <p>Tobilleras</p>
-            </div>
-            <div class="service-item">
-                <div class="service-img-wrapper">
-                    <img src="{{ url_for('servir_img', filename='gargantilla.jpeg') }}" alt="Servicio 5">
+                <div class="service-item">
+                    <div class="service-img-wrapper">
+                        <img src="{{ url_for('servir_img', filename='gargantilla.jpeg') }}" alt="Servicio 5">
+                    </div>
+                    <p>Gargantillas</p>
                 </div>
-                <p>Gargantillas</p>
-            </div>
-            <div class="service-item">
-                <div class="service-img-wrapper">
-                    <img src="{{ url_for('servir_img', filename='esclava.jpeg') }}" alt="Servicio 6">
+                <div class="service-item">
+                    <div class="service-img-wrapper">
+                        <img src="{{ url_for('servir_img', filename='esclava.jpeg') }}" alt="Servicio 6">
+                    </div>
+                    <p>Esclavas</p>
                 </div>
-                <p>Esclavas</p>
-            </div>
+            {% else %}
+                <div class="no-services-message">
+                    <p>Nuestros servicios estarán disponibles próximamente.</p>
+                </div>
+            {% endif %}
         </div>
     </section>
 
@@ -292,34 +354,35 @@
             <h2 class="cursive-title dark-text">Nuestros Productos</h2>
         </div>
 
+        {% if productos %}
         <div class="filter-bar-container reveal reveal-up">
             <div class="filter-bar">
                 <div class="filter-item" data-categoria="todos">
-                    <div style="background-image: url({{ url_for('servir_img', filename='anillo.png') }});" class="filter-dot active"></div>
+                    <div data-bg="{{ url_for('servir_img', filename='anillo.png') }}" class="filter-dot active"></div>
                     <span>Todos</span>
                 </div>
                 <div class="filter-item" data-categoria="Anillo">
-                    <div style="background-image: url({{ url_for('servir_img', filename='anillo.png') }});" class="filter-dot"></div>
+                    <div data-bg="{{ url_for('servir_img', filename='anillo.png') }}" class="filter-dot"></div>
                     <span>Anillos</span>
                 </div>
                 <div class="filter-item" data-categoria="Aretes">
-                    <div style="background-image: url({{ url_for('servir_img', filename='aretes.png') }});" class="filter-dot"></div>
+                    <div data-bg="{{ url_for('servir_img', filename='aretes.png') }}" class="filter-dot"></div>
                     <span>Aretes</span>
                 </div>
                 <div class="filter-item" data-categoria="Dijes">
-                    <div style="background-image: url({{ url_for('servir_img', filename='set.png') }});" class="filter-dot"></div>
+                    <div data-bg="{{ url_for('servir_img', filename='set.png') }}" class="filter-dot"></div>
                     <span>Dijes</span>
                 </div>
                 <div class="filter-item" data-categoria="Tobilleras">
-                    <div style="background-image: url({{ url_for('servir_img', filename='tobillera.png') }});" class="filter-dot"></div>
+                    <div data-bg="{{ url_for('servir_img', filename='tobillera.png') }}" class="filter-dot"></div>
                     <span>Tobilleras</span>
                 </div>
                 <div class="filter-item" data-categoria="Gargantilla">
-                    <div style="background-image: url({{ url_for('servir_img', filename='pulsera.png') }});" class="filter-dot"></div>
+                    <div data-bg="{{ url_for('servir_img', filename='pulsera.png') }}" class="filter-dot"></div>
                     <span>Gargantillas</span>
                 </div>
                 <div class="filter-item" data-categoria="Esclavas">
-                    <div style="background-image: url({{ url_for('servir_img', filename='pulsera.png') }});" class="filter-dot"></div>
+                    <div data-bg="{{ url_for('servir_img', filename='pulsera.png') }}" class="filter-dot"></div>
                     <span>Esclavas</span>
                 </div>
             </div>
@@ -328,7 +391,7 @@
         <div class="products-grid">
             {% for producto in productos %}
             <div class="product-card reveal reveal-up" data-categoria="{{ producto.categoria }}">
-                <div style="background-image: url({{ url_for('servir_img', filename=producto.imagen) }});" class="product-img-placeholder">
+                <div data-bg="{{ url_for('servir_img', filename=producto.imagen) }}" class="product-img-placeholder">
                 </div>
                 <div class="product-info">
                     <h3>{{ producto.nombre }}</h3>
@@ -340,6 +403,13 @@
             </div>
             {% endfor %}
         </div>
+        {% else %}
+        <div class="no-products-empty-state">
+            <i class="fa-solid fa-gem"></i>
+            <h3>No hay productos disponibles por el momento</h3>
+            <p>Estamos preparando nuestra nueva colección. ¡Vuelve pronto!</p>
+        </div>
+        {% endif %}
     </section>
     <!-- FOOTER -->
     <footer class="footer reveal reveal-up">
@@ -383,6 +453,14 @@
     <script>
         // ==================== FILTRADO DE PRODUCTOS POR CATEGORÍA ====================
         document.addEventListener('DOMContentLoaded', function() {
+            // Aplicar imágenes de fondo desde atributos data-bg (evita errores de CSS en el IDE)
+            document.querySelectorAll('[data-bg]').forEach(el => {
+                const bg = el.getAttribute('data-bg');
+                if (bg) {
+                    el.style.backgroundImage = `url('${bg}')`;
+                }
+            });
+            
             const filterItems = document.querySelectorAll('.filter-item');
             const productCards = document.querySelectorAll('.product-card');
             
